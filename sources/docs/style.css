@@ -1,0 +1,51 @@
+@page {
+  size: A4; margin: 20mm 18mm 20mm 18mm;
+  @top-left { content: string(entete); font-size: 8pt; color: #5b6b7a; }
+  @top-right { content: string(public); font-size: 8pt; color: #5b6b7a; }
+  @bottom-left { content: "Communication interservices - Mastère 1"; font-size: 8pt; color: #5b6b7a; }
+  @bottom-right { content: "page " counter(page) " / " counter(pages); font-size: 8pt; color: #5b6b7a; }
+}
+@page :first { @top-left { content: none; } @top-right { content: none; } }
+html { font-family: "Noto Sans", "DejaVu Sans", sans-serif; font-size: 10pt; line-height: 1.45; color: #1d2b3a; }
+.entete { string-set: entete content(); font-size: 0; line-height: 0; }
+.public { string-set: public content(); font-size: 0; line-height: 0; }
+.couverture { border-left: 6px solid #1f5f8b; padding: 4mm 0 4mm 6mm; margin-bottom: 8mm; }
+.couverture .module { font-size: 10pt; color: #1f5f8b; text-transform: uppercase; letter-spacing: .08em; }
+.couverture h1 { font-size: 22pt; margin: 2mm 0; border: 0; color: #12324d; }
+.couverture .sous-titre { font-size: 12pt; color: #3d5266; }
+.couverture .meta { font-size: 9pt; color: #5b6b7a; margin-top: 3mm; }
+.formateur-bandeau { background: #8b1f1f; color: #fff; font-weight: bold; text-align: center; padding: 2mm; margin-bottom: 5mm; letter-spacing: .05em; }
+h1 { font-size: 16pt; color: #12324d; border-bottom: 2px solid #1f5f8b; padding-bottom: 1mm; margin-top: 9mm; page-break-after: avoid; }
+h1.saut { page-break-before: always; }
+h2 { font-size: 13pt; color: #1f5f8b; margin-top: 7mm; page-break-after: avoid; }
+h3 { font-size: 11pt; color: #12324d; margin-top: 5mm; page-break-after: avoid; }
+h4 { font-size: 10pt; margin-top: 4mm; page-break-after: avoid; }
+p { margin: 1.6mm 0; text-align: justify; hyphens: auto; }
+ul, ol { margin: 1.5mm 0 1.5mm 0; padding-left: 6mm; }
+li { margin: .6mm 0; }
+code { font-family: "Liberation Mono", "DejaVu Sans Mono", monospace; font-size: 8.6pt; background: #eef2f6; padding: 0 .6mm; border-radius: 2px; }
+pre { font-family: "Liberation Mono", "DejaVu Sans Mono", monospace; font-size: 8.2pt; line-height: 1.35; background: #f5f7f9; border: 1px solid #d5dde5; border-left: 3px solid #1f5f8b; padding: 2.5mm 3mm; white-space: pre-wrap; word-wrap: break-word; page-break-inside: avoid; }
+pre code { background: none; padding: 0; font-size: inherit; }
+.codehilite { margin: 2mm 0; }
+table { border-collapse: collapse; width: 100%; margin: 2.5mm 0; font-size: 9pt; page-break-inside: auto; }
+tr { page-break-inside: avoid; }
+th { background: #1f5f8b; color: #fff; text-align: left; padding: 1.4mm 2mm; font-weight: 600; }
+td { border-bottom: 1px solid #d5dde5; padding: 1.3mm 2mm; vertical-align: top; }
+tr:nth-child(even) td { background: #f7f9fb; }
+blockquote { margin: 3mm 0; padding: 2mm 4mm; background: #eef4f9; border-left: 4px solid #1f5f8b; }
+blockquote p { margin: 1mm 0; }
+.encadre { border: 1px solid #c9a227; background: #fffaea; padding: 2mm 4mm; margin: 3mm 0; page-break-inside: avoid; }
+.attention { border: 1px solid #b04a3b; background: #fdf0ee; padding: 2mm 4mm; margin: 3mm 0; page-break-inside: avoid; }
+.schema { text-align: center; margin: 3mm 0; page-break-inside: avoid; }
+.schema svg { max-width: 100%; height: auto; }
+.schema .legende { font-size: 8.5pt; color: #5b6b7a; font-style: italic; margin-top: 1mm; text-align: center; }
+.toc { border: 1px solid #d5dde5; padding: 2mm 5mm; margin-bottom: 6mm; font-size: 9.5pt; }
+.toc ul { list-style: none; padding-left: 4mm; }
+.toc > ul { padding-left: 0; }
+.toc a { color: #1d2b3a; text-decoration: none; }
+.toc a::after { content: leader('.') target-counter(attr(href), page); }
+a { color: #1f5f8b; text-decoration: none; }
+dl dt { font-weight: bold; margin-top: 2mm; color: #12324d; page-break-after: avoid; }
+dl dd { margin: .5mm 0 1.5mm 5mm; }
+.case { font-family: "DejaVu Sans"; }
+th code { background: transparent; color: #fff; }
